@@ -1,0 +1,21 @@
+# Node / Python / general
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# OS
+.DS_Store
+
+# Build artifacts
+/dist/
+/build/
+
+# Cassettes
+/cassettes/
+\.venv/
+
+# Python packaging/test artifacts
+*.egg-info/
+.pytest_cache/
