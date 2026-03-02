@@ -20,6 +20,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p_proxy.add_argument("--strict", action="store_true", help="Fail on any mismatch (replay)")
     p_proxy.add_argument("--on-miss", choices=["error", "passthrough"], default="error")
     p_proxy.add_argument("--rules", help="Path to .mcp-vcr.yml")
+    p_proxy.add_argument("--normalize", action="store_true", default=True, help="Canonical JSON normalization (MVP: always on)")
+    p_proxy.add_argument("--no-normalize", action="store_false", dest="normalize", help="Disable normalization (not recommended)")
+    p_proxy.add_argument("--verbose", action="store_true")
     p_proxy.add_argument("server_cmd", nargs=argparse.REMAINDER, help="Server command after --")
 
     p_scrub = sub.add_parser("scrub", help="Check/rewrite a cassette with redaction rules")

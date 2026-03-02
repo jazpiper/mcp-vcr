@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from datetime import datetime, timezone
+import os
 from pathlib import Path
 from typing import Any, Literal, Iterator
 
@@ -29,6 +30,9 @@ class CassetteEvent:
 
 
 def now_iso_utc() -> str:
+    fixed = os.environ.get("MCP_VCR_FIXED_TS")
+    if fixed:
+        return fixed
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
