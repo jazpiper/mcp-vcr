@@ -33,6 +33,7 @@ mcp-vcr proxy --mode record --cassette flow.jsonl -- python -m my_mcp_server --p
 - `3`: cassette/schema error (version mismatch, missing required fields)
 - `4`: replay mismatch/miss (strict)
 - `5`: rules/config error (invalid YAML, invalid path syntax)
+- `6`: secrets found by `scrub --check`
 
 ## scrub
 Validate (and optionally rewrite) a cassette with redaction rules.

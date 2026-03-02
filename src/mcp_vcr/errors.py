@@ -10,3 +10,4 @@ class ExitCodes:
     CASSETTE_SCHEMA_ERROR: int = 3
     REPLAY_MISMATCH: int = 4
     RULES_ERROR: int = 5
+    SECRETS_FOUND: int = 6

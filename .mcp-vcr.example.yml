@@ -1,0 +1,7 @@
+redact:
+  regex:
+    - "(?i)token"
+    - "(?i)authorization"
+  paths:
+    - "params.headers.Authorization"
+    - "params.arguments.token"
