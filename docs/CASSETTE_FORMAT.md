@@ -74,3 +74,7 @@ MVP replay is **tape-driven** (global stream):
 ## Versioning
 - `v=1` is frozen once shipped.
 - Future changes must bump `v` and provide `mcp-vcr migrate` (v2).
+
+## Deterministic timestamps (fixtures)
+When recording fixtures for tests, you may set `MCP_VCR_FIXED_TS` to force a fixed `ts` value
+(e.g. `2000-01-01T00:00:00.000Z`) so recorded cassettes are diff-friendly.

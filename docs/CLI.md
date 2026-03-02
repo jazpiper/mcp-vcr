@@ -21,18 +21,24 @@ mcp-vcr proxy --mode record --cassette flow.jsonl -- python -m my_mcp_server --p
 ### Options (MVP)
 - `--strict` (replay only): fail on any mismatch/miss
 - `--on-miss error|passthrough`:
-  - replay default: `error`
+  - replay default: `error` (**note:** replay mode does **not** support `passthrough`)
   - record default: `passthrough` (optional; recommended to keep `error` in CI workflows)
 - `--rules .mcp-vcr.yml` (scrub rules; if omitted, defaults apply)
 - `--normalize` (default on)
 - `--verbose`
 
 ### Exit codes (MVP)
+
+### Deterministic fixtures
+For reproducible test fixtures, you can set:
+- `MCP_VCR_FIXED_TS=2000-01-01T00:00:00.000Z`
+This forces cassette event timestamps to a fixed value during recording.
+
 - `0`: success
 - `2`: parse error (bad JSON frame / invalid JSON-RPC)
 - `3`: cassette/schema error (version mismatch, missing required fields)
 - `4`: replay mismatch/miss (strict)
-- `5`: rules/config error (invalid YAML, invalid path syntax)
+- `5`: rules/config error (invalid YAML, invalid path syntax) / unsupported flag combinations
 - `6`: secrets found by `scrub --check`
 
 ## scrub
